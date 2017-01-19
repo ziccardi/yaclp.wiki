@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Create an `ls` command line example](#create-an-ls-command-line-example)
+  - [A commons-cli equivalent](#a-commons-cli-equivalent)
+  - [Let's add some sugar](#lets-add-some-sugar)
+    - [Mutually exclusive options](#mutually-exclusive-options)
+    - [Validators](#validators)
+  - [Complete working example](#complete-working-example)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Create an `ls` command line example
 
 ## A commons-cli equivalent
