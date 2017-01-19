@@ -127,3 +127,29 @@ to
 ```
 
 We just used the option builder to build a _mutually exclusive group_ and added all the relevant options to it.
+
+### Validators
+YACLP is bundled with a number of validators for the most common uses:
+ * Integer validator
+ * String validator
+ * File validator
+They can be used to ensure that the passed in value conforms with some specified rule.
+For example, in the `ls` command we have the `--block-size` parameters that accept a number higher than zero.
+We can ask YACLP to perform that validation with the following code:
+
+```java
+    OptionBuilder
+        .forOption("--block-size", "--block-size")
+        .description("use SIZE-byte blocks")
+        .argument(ArgumentBuilder
+                      .forArgument("SIZE")
+                      .withValidator(
+                          ValidatorBuilder
+                              .forInteger()
+                              .min(1)
+                              .build()
+                      )
+                  .build()
+                 )
+        .build()
+```
