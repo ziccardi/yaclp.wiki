@@ -144,12 +144,14 @@ We can ask YACLP to perform that validation with the following code:
         .argument(ArgumentBuilder
                       .forArgument("SIZE")
                       .withValidator(
-                          ValidatorBuilder
-                              .forInteger()
-                              .min(1)
+                          ValidatorBuilder  // Using the validator builder
+                              .forInteger() // to add an Integer validator
+                              .min(1)       // minimum value must be 1
                               .build()
                       )
                   .build()
                  )
         .build()
 ```
+
+Now `YACLP` will throw a `ParsingException` if the SIZE argument is not a number or if its value is less then 1.
