@@ -165,7 +165,7 @@ import it.jnrpe.yaclp.*;
 import it.jnrpe.yaclp.validators.ValidatorBuilder;
 
 public class ls {
-    public static void main(String[] args1) {
+    public static void main(String[] args) {
 
         Parser parser = ParserBuilder
             .forNewParser()
@@ -227,8 +227,6 @@ public class ls {
                     .description("list entries by columns")
                     .build()
             ).build();
-
-        String[] args = new String[]{ "-a", "-A", "--block-size", "10"};
 
         try {
             CommandLine line = parser.parse(args);
