@@ -109,8 +109,8 @@ to
 ```java
     .withOption(
         OptionBuilder
-            .forMutuallyExclusiveOption()
-            .withOption(
+            .forMutuallyExclusiveOption() // Create a 'mutually exclusive' group of options
+            .withOption(  // Add the mutually exclusive option to the group
                 OptionBuilder
                     .forOption("-a", "--all")
                     .description("do not hide entries starting with .")
@@ -125,3 +125,5 @@ to
         .build()
     )
 ```
+
+We just used the option builder to build a _mutually exclusive group_ and added all the relevant options to it.
