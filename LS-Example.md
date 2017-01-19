@@ -155,3 +155,90 @@ We can ask YACLP to perform that validation with the following code:
 ```
 
 Now `YACLP` will throw a `ParsingException` if the SIZE argument is not a number or if its value is less then 1.
+
+## Complete working example
+
+```java
+package it.jnrpe.yaclp.example;
+
+import it.jnrpe.yaclp.*;
+import it.jnrpe.yaclp.validators.ValidatorBuilder;
+
+public class ls {
+    public static void main(String[] args1) {
+
+        Parser parser = ParserBuilder
+            .forNewParser()
+            .withOption(
+                OptionBuilder
+                    .forMutuallyExclusiveOption()
+                    .withOption(
+                        OptionBuilder
+                            .forOption("-a", "--all")
+                            .description("do not hide entries starting with .")
+                        .build()
+                    )
+                    .withOption(
+                        OptionBuilder
+                            .forOption("-A", "--almost-all")
+                            .description("do not list implied . and ..")
+                            .build()
+                    )
+                    .build()
+            )
+            .withOption(
+                OptionBuilder
+                    .forOption("-b", "--escape")
+                    .description("print octal escapes for nongraphic characters")
+                    .build()
+            )
+            .withOption(
+                OptionBuilder
+                    .forOption("--block-size", "--block-size")
+                    .description("use SIZE-byte blocks")
+                    .argument(ArgumentBuilder.forArgument("SIZE")
+                        .withValidator(
+                            ValidatorBuilder
+                                .forInteger()
+                                .min(1)
+                                .build()
+                        )
+                        .build())
+                    .build()
+            )
+            .withOption(
+                OptionBuilder
+                    .forOption("-B", "--ignore-backups")
+                    .description("do not list implied entried ending with ~")
+                    .build()
+            )
+            .withOption(
+                OptionBuilder
+                    .forOption("-c", "-c")
+                    .description("with -lt: sort by, and show, ctime (time of last "
+                        + "modification of file status information) with "
+                        + "-l:show ctime and sort by name otherwise: sort "
+                        + "by ctime")
+                    .build()
+            )
+            .withOption(
+                OptionBuilder
+                    .forOption("-C", "-C")
+                    .description("list entries by columns")
+                    .build()
+            ).build();
+
+        String[] args = new String[]{ "-a", "-A", "--block-size", "10"};
+
+        try {
+            CommandLine line = parser.parse(args);
+
+            if (line.hasOption("--block-size")) {
+                System.out.println (line.getValue("--block-size"));
+            }
+        } catch (ParsingException pe) {
+            System.out.println ("Unexpected exception: " + pe.getMessage());
+        }
+    }
+}
+```
