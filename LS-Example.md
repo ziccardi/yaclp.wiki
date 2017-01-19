@@ -87,6 +87,8 @@ The following code can be used to parse this command line with YACLP:
 The above code does exactly the same thing as the [commons-cli example](https://commons.apache.org/proper/commons-cli/usage.html).
 
 ## Let's add some sugar
+
+### Mutually exclusive options
 It doesn't make sense to pass both `-a` and `-A` parameters, so we want to make them mutually exclusive.
 That can be done with `YACLP` by changing the code:
 
