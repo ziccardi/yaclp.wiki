@@ -64,3 +64,32 @@ try {
     hf.printHelp(System.out);
 }
 ```
+
+The above code does exactly the same thing as the commons-cli [ant example](https://commons.apache.org/proper/commons-cli/usage.html).
+
+### Using YACLP effectively
+
+There are many improvement to the previous code we could do by using `YACLP`:
+  * if `--help` is specified, no other parameter should be accepted. Same for `--version`
+  * `--quite` can't be used together with `--verbose`
+  * `--buildfile` must point to an accessible file
+  * ...
+
+All those improvements can be achieved by the use of MutuallyExclusiveOptions (see [here](https://github.com/ziccardi/yaclp/blob/master/src/main/java/it/jnrpe/yaclp/OptionBuilder.java)) and a argument validators (see [here](https://github.com/ziccardi/yaclp/blob/master/src/main/java/it/jnrpe/yaclp/validators/ValidatorBuilder.java)).
+
+To check, for example, that the argument passed to `--buildfile` is an accessible file, we could use the following code:
+
+```java
+OptionBuilder.forOption("--buildfile").description("use given buildfile")
+    .argument(ArgumentBuilder.forArgument("file")
+        .withValidator(
+            ValidatorBuilder.forFile()
+                .exists()
+                .isFile()
+                .isReadable()
+                .build()
+        )
+        .build())
+    .build(),
+
+```
