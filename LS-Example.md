@@ -1,6 +1,7 @@
 # Create an `ls` command line example
 
-In this document we are going to describe how to create a command line by using the `ls` example (the example syntax has been taken from the [commons-cli documentation](https://commons.apache.org/proper/commons-cli/usage.html).
+## A commons-cli equivalent
+In this document. we are going to describe how to create a command line by using the `ls` example (the example syntax has been taken from the [commons-cli documentation](https://commons.apache.org/proper/commons-cli/usage.html).
 
 ```
 Usage: ls [OPTION]... [FILE]...
@@ -81,4 +82,44 @@ The following code can be used to parse this command line with YACLP:
         } catch (ParsingException pe) {
             System.out.println ("Unexpected exception: " + pe.getMessage());
         }
+```
+
+The above code does exactly the same thing as the [commons-cli example](https://commons.apache.org/proper/commons-cli/usage.html).
+
+## Let's add some sugar
+It doesn't make sense to pass both `-a` and `-A` parameters, so we want to make them mutually exclusive.
+That can be done with `YACLP` by changing the code:
+
+```java
+    .withOption(
+        OptionBuilder
+            .forOption("-a", "--all")
+            .description("do not hide entries starting with .")
+            .build())
+     .withOption(
+         OptionBuilder
+             .forOption("-A", "--almost-all")
+             .description("do not list implied . and ..")
+             .build()
+     )
+```
+to 
+```java
+    .withOption(
+        OptionBuilder
+            .forMutuallyExclusiveOption()
+            .withOption(
+                OptionBuilder
+                    .forOption("-a", "--all")
+                    .description("do not hide entries starting with .")
+                    .build()
+            )
+            .withOption(
+                OptionBuilder
+                    .forOption("-A", "--almost-all")
+                    .description("do not list implied . and ..")
+                    .build()
+            )
+        .build()
+    )
 ```
