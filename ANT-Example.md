@@ -1,3 +1,7 @@
+- [Creating an `ant` like command line](#creating-an-ant-like-command-line)
+  - [A commons-cli equivalent](#a-commons-cli-equivalent)
+    - [Using YACLP effectively](#using-yaclp-effectively)
+
 # Creating an `ant` like command line
 
 ## A commons-cli equivalent

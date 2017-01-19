@@ -5,8 +5,6 @@
     - [Validators](#validators)
   - [Complete working example](#complete-working-example)
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 # Create an `ls` command line example
 
 ## A commons-cli equivalent
