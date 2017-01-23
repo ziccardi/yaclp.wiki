@@ -36,42 +36,31 @@ The following code can be used to parse this command line with YACLP:
                 OptionBuilder
                     .forOption("-a", "--all")
                     .description("do not hide entries starting with .")
-                    .build())
-            .withOption(
+                    .build()),
                 OptionBuilder
                     .forOption("-A", "--almost-all")
                     .description("do not list implied . and ..")
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("-b", "--escape")
                     .description("print octal escapes for nongraphic characters")
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("--block-size", "--block-size")
                     .description("use SIZE-byte blocks")
                     .argument(ArgumentBuilder.forArgument("SIZE").build())
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("-B", "--ignore-backups")
                     .description("do not list implied entried ending with ~")
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("-c", "-c")
                     .description("with -lt: sort by, and show, ctime (time of last "
                         + "modification of file status information) with "
                         + "-l:show ctime and sort by name otherwise: sort "
                         + "by ctime")
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("-C", "-C")
                     .description("list entries by columns")
@@ -104,8 +93,7 @@ That can be done with `YACLP` by changing the code:
         OptionBuilder
             .forOption("-a", "--all")
             .description("do not hide entries starting with .")
-            .build())
-     .withOption(
+            .build(),
          OptionBuilder
              .forOption("-A", "--almost-all")
              .description("do not list implied . and ..")
@@ -181,21 +169,17 @@ public class ls {
                         OptionBuilder
                             .forOption("-a", "--all")
                             .description("do not hide entries starting with .")
-                        .build(),
+                            .build(),
                         OptionBuilder
                             .forOption("-A", "--almost-all")
                             .description("do not list implied . and ..")
                             .build()
                     )
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("-b", "--escape")
                     .description("print octal escapes for nongraphic characters")
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("--block-size", "--block-size")
                     .description("use SIZE-byte blocks")
@@ -207,24 +191,18 @@ public class ls {
                                 .build()
                         )
                         .build())
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("-B", "--ignore-backups")
                     .description("do not list implied entried ending with ~")
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("-c", "-c")
                     .description("with -lt: sort by, and show, ctime (time of last "
                         + "modification of file status information) with "
                         + "-l:show ctime and sort by name otherwise: sort "
                         + "by ctime")
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("-C", "-C")
                     .description("list entries by columns")
