@@ -117,13 +117,11 @@ to
     .withOption(
         OptionBuilder
             .forMutuallyExclusiveOption() // Create a 'mutually exclusive' group of options
-            .withOption(  // Add the mutually exclusive option to the group
+            .withOptions(  // Add the mutually exclusive option to the group
                 OptionBuilder
                     .forOption("-a", "--all")
                     .description("do not hide entries starting with .")
-                    .build()
-            )
-            .withOption(
+                    .build(),
                 OptionBuilder
                     .forOption("-A", "--almost-all")
                     .description("do not list implied . and ..")
@@ -179,13 +177,11 @@ public class ls {
             .withOption(
                 OptionBuilder
                     .forMutuallyExclusiveOption()
-                    .withOption(
+                    .withOptions(
                         OptionBuilder
                             .forOption("-a", "--all")
                             .description("do not hide entries starting with .")
-                        .build()
-                    )
-                    .withOption(
+                        .build(),
                         OptionBuilder
                             .forOption("-A", "--almost-all")
                             .description("do not list implied . and ..")
