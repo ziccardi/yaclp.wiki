@@ -46,7 +46,7 @@ The following code can be used to parse this command line with YACLP:
                     .description("print octal escapes for nongraphic characters")
                     .build(),
                 OptionBuilder
-                    .forOption("--block-size", "--block-size")
+                    .forOption("--block-size")
                     .description("use SIZE-byte blocks")
                     .argument(ArgumentBuilder.forArgument("SIZE").build())
                     .build(),
@@ -55,14 +55,14 @@ The following code can be used to parse this command line with YACLP:
                     .description("do not list implied entried ending with ~")
                     .build(),
                 OptionBuilder
-                    .forOption("-c", "-c")
+                    .forOption("-c")
                     .description("with -lt: sort by, and show, ctime (time of last "
                         + "modification of file status information) with "
                         + "-l:show ctime and sort by name otherwise: sort "
                         + "by ctime")
                     .build(),
                 OptionBuilder
-                    .forOption("-C", "-C")
+                    .forOption("-C")
                     .description("list entries by columns")
                     .build()
             ).build();
@@ -132,7 +132,7 @@ We can ask YACLP to perform that validation with the following code:
 
 ```java
     OptionBuilder
-        .forOption("--block-size", "--block-size")
+        .forOption("--block-size")
         .description("use SIZE-byte blocks")
         .argument(ArgumentBuilder
                       .forArgument("SIZE")
@@ -181,7 +181,7 @@ public class ls {
                     .description("print octal escapes for nongraphic characters")
                     .build(),
                 OptionBuilder
-                    .forOption("--block-size", "--block-size")
+                    .forOption("--block-size")
                     .description("use SIZE-byte blocks")
                     .argument(ArgumentBuilder.forArgument("SIZE")
                         .withValidator(
@@ -197,14 +197,14 @@ public class ls {
                     .description("do not list implied entried ending with ~")
                     .build(),
                 OptionBuilder
-                    .forOption("-c", "-c")
+                    .forOption("-c")
                     .description("with -lt: sort by, and show, ctime (time of last "
                         + "modification of file status information) with "
                         + "-l:show ctime and sort by name otherwise: sort "
                         + "by ctime")
                     .build(),
                 OptionBuilder
-                    .forOption("-C", "-C")
+                    .forOption("-C")
                     .description("list entries by columns")
                     .build()
             ).build();
