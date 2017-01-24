@@ -30,7 +30,7 @@ The following code can be used to parse this command line with YACLP:
 
 ```java
 Parser parser = ParserBuilder
-    .forNewParser()
+    .forOptionsBasedCli()
     .withOption(
         OptionBuilder.forOption("--help").description("print this message").build(),
         OptionBuilder.forOption("--projecthelp").description("print project help information").build(),
