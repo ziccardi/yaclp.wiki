@@ -31,7 +31,7 @@ The following code can be used to parse this command line with YACLP:
 
 ```java
         Parser parser = ParserBuilder
-            .forNewParser()
+            .forOptionsBasedCli()
             .withOption(
                 OptionBuilder
                     .forOption("-a", "--all")
@@ -161,7 +161,7 @@ public class ls {
     public static void main(String[] args) {
 
         Parser parser = ParserBuilder
-            .forNewParser()
+            .forOptionsBasedCli()
             .withOption(
                 OptionBuilder
                     .forMutuallyExclusiveOption()
